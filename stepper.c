@@ -313,12 +313,12 @@ void stepper_set_acceleration_deg(Stepper *stepper, float acceleration_deg) {
 // Stepper power functions, only if enable pin is available
 void stepper_enable(Stepper *stepper) {
   if (stepper->has_enable_pin) {
-    HAL_GPIO_WritePin(stepper->enable_pin.GPIOx, stepper->enable_pin.Pin, stepper->en_mode == STEPPER_NORMAL_EN ? GPIO_PIN_RESET : GPIO_PIN_SET);
+    HAL_GPIO_WritePin(stepper->enable_pin.GPIOx, stepper->enable_pin.Pin, stepper->en_mode == STEPPER_NORMAL_EN ? GPIO_PIN_SET : GPIO_PIN_RESET);
   }
 }
 void stepper_disable(Stepper *stepper) {
   if (stepper->has_enable_pin) {
-    HAL_GPIO_WritePin(stepper->enable_pin.GPIOx, stepper->enable_pin.Pin, stepper->en_mode == STEPPER_NORMAL_EN ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(stepper->enable_pin.GPIOx, stepper->enable_pin.Pin, stepper->en_mode == STEPPER_NORMAL_EN ? GPIO_PIN_RESET : GPIO_PIN_SET);
   }
 }
 void stepper_auto_power(Stepper *stepper, bool enable) {
@@ -562,4 +562,17 @@ bool stepper_tick(Stepper * stepper) {
     }
   }
   return false;
+}
+
+bool stepper_get_state(Stepper *stepper) {
+  switch (stepper->mode) {
+    case STEPPER_MODE_KEEP_SPEED:
+      return stepper->current_speed != 0;
+    case STEPPER_MODE_FOLLOW_POSE:
+      return stepper->current != stepper->target;
+  }
+}
+
+uint32_t stepper_step_interval(Stepper *stepper){
+  return stepper->step_interval/stepper->timer_frequency;
 }

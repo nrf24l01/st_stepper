@@ -57,7 +57,7 @@ stepper_create_4wire_en(uint16_t steps_per_revolution,
 
 // Core functions
 bool stepper_tick(Stepper *stepper);
-uint16_t stepper_step_interval(Stepper *stepper); // in us
+uint32_t stepper_step_interval(Stepper *stepper); // in us
 bool stepper_get_state(Stepper *stepper);
 
 // Stepper odometry functions
